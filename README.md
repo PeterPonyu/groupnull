@@ -71,7 +71,7 @@ Take the noise of the same measure. If several cohorts have it, take the one wit
 
 Randomise the axis, not the map. `groupnull.variogram_surrogates(axis, distance)` and `groupnull.moran_surrogates(axis, distance)` make two kinds from the distances between parcels, which `groupnull.distances(coordinates)` computes from their centres in mm.
 
-If the map varies slowly over the cortex, with a range of about 30 mm or more, use Moran surrogates (`--surrogates moran`) or the calibrated test (`groupnull.CalibratedTest`). A very smooth true map varies less along the surrogates than along the real axis, and the correction does not remove this error.
+If the map varies slowly over the cortex, with a range of about 30 mm or more, use Moran surrogates (`--surrogates moran`) or the calibrated test (`groupnull.CalibratedTest`). Both allow for a true map that is itself very smooth, which the noise of the people does not cover.
 
 ## Reading the result
 
@@ -84,9 +84,9 @@ If the map varies slowly over the cortex, with a range of about 30 mm or more, u
 | 2 | 17% |
 | 4 | 33% |
 
-- The corrected test is a little strict: 2 to 4% false alarms in maps without a true effect.
-- The correction costs power where noise is a large part of the map. Only more people bring it back.
-- The test does not ask whether a map differs from zero, and it does not know if the axis was chosen after looking at the map.
+- The corrected test keeps its level: 2 to 4% false alarms at 5% in maps without a true effect.
+- Its power grows with the number of people behind the map, because their noise shrinks.
+- It answers one question: does the map follow this axis? Choose the axis before looking at the map, and use a separate test for whether the map differs from zero.
 
 ## Recompute the results
 
