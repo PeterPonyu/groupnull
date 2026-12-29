@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groupnull"
+version = "1.0.0"
+description = "Spatial null tests of group brain maps, corrected for the noise of the people behind the map"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zeyu Fu" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+groupnull = "groupnull.__main__:main"
+
+[tool.setuptools]
+packages = ["groupnull"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "examples"]
+
+[tool.ruff]
+line-length = 140

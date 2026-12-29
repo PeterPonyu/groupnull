@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: "groupnull: spatial null tests of group brain maps, corrected for the noise of the people"
+abstract: >-
+  Tests whether a group brain map follows a reference axis of the cortex. Spatial null tests do not know how much people differ
+  along the axis and give false alarms. This package adds the missing variance from a covariance of people, returns the corrected
+  p-value and a ratio that predicts how often the usual test is wrong, and works with surrogate axes from any toolbox.
+authors:
+  - family-names: Fu
+    given-names: Zeyu
+    orcid: "https://orcid.org/0009-0001-8329-0108"
+version: 1.0.0
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/PeterPonyu/groupnull"
+doi: "10.5281/zenodo.25735555"
+keywords:
+  - neuroimaging
+  - spatial null models
+  - spatial autocorrelation
+  - brain maps
+  - false positives

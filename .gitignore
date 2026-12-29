@@ -1,0 +1,15 @@
+# Data and files of people never belong in the repository
+maps_and_noise/
+source_data/
+my_study/
+*.npy
+*.npz
+*.nii
+*.nii.gz
+
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
