@@ -2,13 +2,13 @@
 
 Does a group brain map follow a cortical axis? `groupnull` is a spatial null test that also counts the people behind the map.
 
-A spatial null test compares the correlation of a map with an axis, such as the sensorimotor–association axis, to its correlations with surrogate axes that are as smooth. For maps of groups of people this gives too many false alarms, because people differ more along the real axis than along a surrogate. `groupnull` adds the missing variance. It needs
+A spatial null test compares the correlation of a map with an axis, such as the sensorimotor–association axis, to its correlations with surrogate axes that are as smooth. In maps of groups of people a second source of variance counts: people differ more along the real axis than along a surrogate. `groupnull` adds this variance to the test, which keeps the rate of false alarms at or below the level you choose. It needs
 
 - the **map**, one value per parcel or vertex,
 - the **axis**, and **surrogate axes** from any toolbox (variogram, Moran, spin, ...),
 - the **covariance of the noise** between parcels, from the people behind the map or from the same measure in other people.
 
-It returns the rank correlation ρ, the corrected *p*, and λ, a number that says how wrong the usual test is for this map. Nothing is fitted, and a map of 400 parcels takes less than a tenth of a second.
+It returns the rank correlation ρ, the corrected *p*, and λ, the factor by which the people behind the map raise the variance of ρ. Nothing is fitted, and a map of 400 parcels takes less than a tenth of a second.
 
 ## Start
 
