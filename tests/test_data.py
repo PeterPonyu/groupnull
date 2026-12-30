@@ -91,3 +91,15 @@ def test_usual_tests_fail_with_the_noise_of_real_people_and_corrected_ones_do_no
     for row in rates:
         assert row["usual"] > 15
         assert row["corrected"] < 8
+
+
+def test_published_maps(cortex):
+    """The counts of the study for 57 maps of the resting brain and 21 maps of disorders."""
+    from published_maps import count, disorders, resting
+
+    rest, others = resting(cortex), disorders(FOLDER)
+    assert (len(rest), len(others)) == (57, 21)
+    assert count(rest) == {"variogram": (21, 5), "spin": (17, 4), "moran": (19, 3)}
+    assert count(others) == {"variogram": (4, 3), "spin": (4, 3), "moran": (4, 3)}
+    largest = max(r["variogram corrected"] for lender in ("abide1_all", "abide1_raw_scans", "adhd200", "hbn") for r in disorders(FOLDER, lender=lender) if r["map"] in ("bipolar_adults", "depression_adults", "epilepsy_right_temporal"))
+    assert largest == pytest.approx(0.034, abs=0.001)  # the three alignments that stay do so with the noise of other people

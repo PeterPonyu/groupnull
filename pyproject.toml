@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "groupnull"
-version = "1.0.0"
+version = "1.1.0"
 description = "Spatial null tests of group brain maps, corrected for the noise of the people behind the map"
 readme = "README.md"
 license = "MIT"
